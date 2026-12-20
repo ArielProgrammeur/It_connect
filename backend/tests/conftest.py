@@ -45,4 +45,3 @@ def make_user(client):
         response = client.post("/auth/login", json={"email": email, "password": password})
         return {"Authorization": f"Bearer {response.json()['access_token']}"}
     return _make
-    

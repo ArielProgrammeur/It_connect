@@ -1,9 +1,10 @@
-from fastapi import APIRouter, Depends, HTTPException, status   
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from app.models import Post, User 
-from app.schemas.post import PostResponse, PostRequest
+
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
+from app.models import Post, User
+from app.schemas.post import PostRequest, PostResponse
 
 router = APIRouter(prefix="/posts", tags=["posts"])
 

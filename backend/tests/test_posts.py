@@ -1,5 +1,6 @@
 from app.models import Comment, Like
 
+
 def create_post(client, headers, title="Test Post", content="This is a test post."):
     return client.post("/posts", json={"title": title, "content": content}, headers=headers)
 
