@@ -1,7 +1,10 @@
-from sqlalchemy import Integer, String, ForeignKey, Column, DateTime
 from datetime import datetime, timezone
+
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, String
 from sqlalchemy.orm import relationship
+
 from app.models.base import Base
+
 
 class Comment(Base) :
     __tablename__ = "comments"

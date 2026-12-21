@@ -1,9 +1,10 @@
-from app.models import User, Post, Comment
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from app.schemas.comment import CommentRequest, CommentResponse
+
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
+from app.models import Comment, Post, User
+from app.schemas.comment import CommentRequest, CommentResponse
 
 router = APIRouter(prefix="/posts", tags=["comments"])
 
@@ -13,7 +14,7 @@ def create_comment(post_id: int, payload: CommentRequest, db: Session = Depends(
     if post is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Post Introuvable")
     new_comment = Comment(content=payload.content, author_id=current_user.id, post_id=post_id)
-    db.add(new_comment)   
+    db.add(new_comment)
     db.commit()
     db.refresh(new_comment)
     return new_comment

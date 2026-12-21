@@ -1,8 +1,9 @@
-from sqlalchemy import Integer, String, Column, ForeignKey, UniqueConstraint, DateTime
-from sqlalchemy.orm import relationship
 from datetime import datetime, timezone
 
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, UniqueConstraint
+
 from app.models.base import Base
+
 
 class Like(Base) :
     __tablename__ = "likes"
